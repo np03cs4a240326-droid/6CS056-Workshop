@@ -1,66 +1,50 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student List</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Student Management System</h1>
+@section('title', 'Student List')
 
-    @if(session('success'))
-        <p style="color: green;">
-            {{ session('success') }}
-        </p>
-    @endif
+@section('content')
 
-    <a href="{{ route('students.create') }}">Add New Student</a>
+<a href="{{ route('students.create') }}">Add New Student</a>
 
-    <h2>All Students</h2>
+<h2>All Students</h2>
 
-    <table border="1" cellpadding="10">
-        <thead>
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Date of Birth</th>
+            <th>Age</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @forelse($students as $student)
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
+                <td>{{ $student->id }}</td>
+                <td>{{ $student->name }}</td>
+                <td>{{ $student->email }}</td>
+                <td>{{ $student->phone }}</td>
+                <td>{{ $student->date_of_birth?->format('d M Y') ?? 'Not provided' }}</td>
+                <td>{{ $student->age ?? 'N/A' }}</td>
+
+                <td>
+                    <a href="{{ route('students.show', $student->id) }}">View</a>
+
+                    <a href="{{ route('students.edit', $student->id) }}">Edit</a>
+<x-delete-form :action="route('students.destroy', $student->id)" />
+                </td>
             </tr>
-        </thead>
+        @empty
+            <tr>
+                <td colspan="7">No students found.</td>
+            </tr>
+        @endforelse
+    </tbody>
+</table>
 
-        <tbody>
-            @forelse($students as $student)
-                <tr>
-                    <td>{{ $student->id }}</td>
-                    <td>{{ $student->name }}</td>
-                    <td>{{ $student->email }}</td>
-                    <td>{{ $student->phone }}</td>
-
-                    <td>
-                        <a href="{{ route('students.show', $student->id) }}">View</a>
-
-                        <a href="{{ route('students.edit', $student->id) }}">Edit</a>
-
-                        <form action="{{ route('students.destroy', $student->id) }}"
-                              method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit"
-                                onclick="return confirm('Are you sure you want to delete this student?')">
-                                Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">No students found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-</body>
-</html>
+@endsection

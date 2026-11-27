@@ -23,14 +23,7 @@ class CourseController extends Controller
     // Store new course
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'required|string',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
-            'is_active' => 'required|boolean',
-        ]);
+        $validated = $request->validate($this->rules());
 
         Course::create($validated);
 
@@ -53,14 +46,7 @@ class CourseController extends Controller
     // Update course
     public function update(Request $request, Course $course)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'required|string',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
-            'is_active' => 'required|boolean',
-        ]);
+        $validated = $request->validate($this->rules());
 
         $course->update($validated);
 
@@ -75,5 +61,18 @@ class CourseController extends Controller
 
         return redirect()->route('courses.index')
             ->with('success', 'Course deleted successfully!');
+    }
+
+    // Shared validation rules
+    private function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'duration' => 'required|integer|min:1',
+            'fee' => 'required|numeric|min:0',
+            'difficulty' => 'required|in:Easy,Medium,Hard',
+            'is_active' => 'required|boolean',
+        ];
     }
 }

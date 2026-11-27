@@ -1,55 +1,24 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Register New Student</h1>
+@section('title', 'Add New Student')
 
-    <form action="{{ route('students.store') }}" method="POST">
-        @csrf
+@section('content')
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}">
-        @error('name')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+<h2>Add New Student</h2>
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}">
-        @error('email')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+<form action="{{ route('students.store') }}" method="POST">
 
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ old('phone') }}">
-        @error('phone')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+    @csrf
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address') }}</textarea>
-        @error('address')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+    @include('student.partials.form')
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        @error('date_of_birth')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+    <button type="submit">Save Student</button>
 
-        <button type="submit">Save Student</button>
-    </form>
+</form>
 
-    <a href="{{ route('students.index') }}">Back to Students</a>
+<br>
 
-</body>
-</html>
+<a href="{{ route('students.index') }}">Back to Students</a>
+
+@endsection

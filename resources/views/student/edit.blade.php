@@ -1,57 +1,25 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Edit Student Information</h1>
+@section('title', 'Edit Student')
 
-    <form action="{{ route('students.update', $student->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+@section('content')
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name', $student->name) }}">
-        @error('name')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+<h2>Edit Student</h2>
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email', $student->email) }}">
-        @error('email')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+<form action="{{ route('students.update', $student->id) }}" method="POST">
 
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ old('phone', $student->phone) }}">
-        @error('phone')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+    @csrf
+    @method('PUT')
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address', $student->address) }}</textarea>
-        @error('address')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+    @include('student.partials.form')
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth"
-            value="{{ old('date_of_birth', $student->date_of_birth) }}">
-        @error('date_of_birth')
-            <p>{{ $message }}</p>
-        @enderror
-        <br><br>
+    <button type="submit">Update Student</button>
 
-        <button type="submit">Update Student</button>
-    </form>
+</form>
 
-    <a href="{{ route('students.index') }}">Back to Students</a>
+<br>
 
-</body>
-</html>
+<a href="{{ route('students.index') }}">Back to Students</a>
+
+@endsection
