@@ -5,7 +5,7 @@
 </head>
 <body>
 
-    @include('partials.navbar')
+   @include('components.navbar')
 
     <main>
         <x-alert />
