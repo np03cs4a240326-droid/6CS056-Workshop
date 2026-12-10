@@ -1,25 +1,42 @@
-
 @extends('layouts.app')
 
 @section('title', 'Edit Course')
 
 @section('content')
 
-<h2>Edit Course</h2>
+<div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-xl shadow-md">
 
-<form action="{{ route('courses.update', $course->id) }}" method="POST">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">
+        Edit Course
+    </h2>
 
-    @csrf
-    @method('PUT')
+    <form action="{{ route('courses.update', $course->id) }}" method="POST">
 
-    @include('course.partials.form')
+        @csrf
+        @method('PUT')
 
-    <button type="submit">Update Course</button>
+        @include('course.partials.form')
 
-</form>
+        <div class="flex flex-wrap items-center gap-3 mt-6">
 
-<br>
+            <button
+                type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg transition"
+            >
+                Update Course
+            </button>
 
-<a href="{{ route('courses.index') }}">Back to Courses</a>
+            <a
+                href="{{ route('courses.index') }}"
+                class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-5 py-2 rounded-lg transition"
+            >
+                Back to Courses
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
 
 @endsection

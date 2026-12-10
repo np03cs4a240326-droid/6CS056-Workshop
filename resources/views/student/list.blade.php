@@ -1,54 +1,104 @@
-
 @extends('layouts.app')
 
 @section('title', 'Student List')
 
 @section('content')
 
-<a href="{{ route('students.create') }}">Add New Student</a>
+<!-- Page Heading -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
 
-<h2>All Students</h2>
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800">All Students</h1>
+        <p class="text-gray-500 mt-1">Manage your student records.</p>
+    </div>
 
-<div class="form-group">
-    <label for="student-search">Search Students</label>
+    <a href="{{ route('students.create') }}"
+       class="inline-block bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 font-medium text-center">
+        + Add New Student
+    </a>
+
+</div>
+
+
+<!-- Search Box -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 mb-6">
+
+    <label for="student-search"
+           class="block text-sm font-medium text-gray-700 mb-2">
+        Search Students
+    </label>
+
     <input
         type="search"
         id="student-search"
         placeholder="Search by name, email or phone..."
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
     >
+
 </div>
 
-<table border="1" cellpadding="10">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Date of Birth</th>
-            <th>Age</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
 
-    <tbody id="student-table-body">
-        <tr>
-            <td colspan="7">Loading students...</td>
-        </tr>
-    </tbody>
-</table>
+<!-- Students Table -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
 
-<div style="margin-top: 15px;">
-    <button id="student-previous" type="button" disabled>
-        Previous
-    </button>
+    <div class="overflow-x-auto">
 
-    <span id="student-page">Page 1</span>
+        <table class="w-full text-sm text-left text-gray-600">
 
-    <button id="student-next" type="button" disabled>
-        Next
-    </button>
+            <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+
+                <tr>
+                    <th class="px-5 py-4">ID</th>
+                    <th class="px-5 py-4">Name</th>
+                    <th class="px-5 py-4">Email</th>
+                    <th class="px-5 py-4">Phone</th>
+                    <th class="px-5 py-4">Date of Birth</th>
+                    <th class="px-5 py-4">Age</th>
+                    <th class="px-5 py-4">Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="student-table-body" class="divide-y divide-gray-200">
+
+                <tr>
+                    <td colspan="7" class="px-5 py-6 text-center text-gray-500">
+                        Loading students...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Pagination -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 border-t border-gray-200">
+
+        <button id="student-previous"
+                type="button"
+                disabled
+                class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg disabled:opacity-50 hover:bg-gray-300">
+            Previous
+        </button>
+
+        <span id="student-page" class="text-sm text-gray-600">
+            Page 1
+        </span>
+
+        <button id="student-next"
+                type="button"
+                disabled
+                class="px-4 py-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 hover:bg-blue-700">
+            Next
+        </button>
+
+    </div>
+
 </div>
+
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -85,8 +135,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderStudents(students) {
 
         if (students.length === 0) {
-            tableBody.innerHTML =
-                '<tr><td colspan="7">No students found.</td></tr>';
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="px-5 py-8 text-center text-gray-500">
+                        No students found.
+                    </td>
+                </tr>
+            `;
             return;
         }
 
@@ -99,34 +154,65 @@ document.addEventListener('DOMContentLoaded', function () {
             const age = student.age ?? 'N/A';
 
             return `
-                <tr>
-                    <td>${escapeHtml(student.id)}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>${dateOfBirth}</td>
-                    <td>${escapeHtml(age)}</td>
+                <tr class="hover:bg-gray-50">
 
-                    <td>
-                        <a href="${showUrl.replace('__ID__', encodeURIComponent(student.id))}">
-                            View
-                        </a>
-
-                        <a href="${editUrl.replace('__ID__', encodeURIComponent(student.id))}">
-                            Edit
-                        </a>
-
-                        <form method="POST"
-                            action="${deleteUrl.replace('__ID__', encodeURIComponent(student.id))}"
-                            style="display:inline;"
-                            onsubmit="return confirm('Are you sure you want to delete this student?')">
-
-                            <input type="hidden" name="_token" value="${csrfToken}">
-                            <input type="hidden" name="_method" value="DELETE">
-
-                            <button type="submit">Delete</button>
-                        </form>
+                    <td class="px-5 py-4">
+                        ${escapeHtml(student.id)}
                     </td>
+
+                    <td class="px-5 py-4 font-medium text-gray-800">
+                        ${escapeHtml(student.name)}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        ${escapeHtml(student.email)}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        ${escapeHtml(student.phone)}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        ${dateOfBirth}
+                    </td>
+
+                    <td class="px-5 py-4">
+                        ${escapeHtml(age)}
+                    </td>
+
+                    <td class="px-5 py-4">
+
+                        <div class="flex flex-wrap items-center gap-2">
+
+                            <a href="${showUrl.replace('__ID__', encodeURIComponent(student.id))}"
+                               class="text-blue-600 hover:text-blue-800 font-medium">
+                                View
+                            </a>
+
+                            <a href="${editUrl.replace('__ID__', encodeURIComponent(student.id))}"
+                               class="text-indigo-600 hover:text-indigo-800 font-medium">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                action="${deleteUrl.replace('__ID__', encodeURIComponent(student.id))}"
+                                class="inline"
+                                onsubmit="return confirm('Are you sure you want to delete this student?')">
+
+                                <input type="hidden" name="_token" value="${csrfToken}">
+                                <input type="hidden" name="_method" value="DELETE">
+
+                                <button type="submit"
+                                    class="text-red-600 hover:text-red-800 font-medium">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
                 </tr>
             `;
         }).join('');
@@ -181,8 +267,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            tableBody.innerHTML =
-                '<tr><td colspan="7">Something went wrong. Please try again.</td></tr>';
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="px-5 py-8 text-center text-red-500">
+                        Something went wrong. Please try again.
+                    </td>
+                </tr>
+            `;
 
             console.error(error);
         }
@@ -194,6 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (currentStudentPage < lastStudentPage) {
             loadStudents(currentStudentPage + 1);
         }
+
     });
 
     // Previous page
@@ -202,6 +294,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (currentStudentPage > 1) {
             loadStudents(currentStudentPage - 1);
         }
+
     });
 
     // Search with debounce
@@ -212,6 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
         debounceTimer = setTimeout(function () {
             loadStudents(1);
         }, 300);
+
     });
 
     // Load first page
